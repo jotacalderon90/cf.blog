@@ -1,15 +1,15 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import response from 'cl.jotacalderon.cf.framework/lib/response.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
-const response = require('cl.jotacalderon.cf.framework/lib/response');
+import constants from './constants.js';
+import validator from './validator.js';
+import service from './service.js';
 
-const constants = require('./constants');
-const validator = require('./validator');
-const service = require('./service');
+import _domain from '../domain.js';
 
-const _domain = require('../domain');
+const logger = log(import.meta.filename);
 
-module.exports = {
+export default {
   index: async function (req, res) {
     try {
       const host = _domain.getParentDomain(req.headers.host);
@@ -21,11 +21,11 @@ module.exports = {
         domain,
         __hostArchivosPublicos,
       });
-      
+
       if (!Array.isArray(data?.tags)) {
         logger.error('data.tags no es un arreglo en index para host ' + req.headers.host);
       }
-      
+
       res.render(data.view, {
         tags: Array.isArray(data?.tags) ? data.tags : [],
         rows: data.rows,
@@ -77,7 +77,7 @@ module.exports = {
       if (!Array.isArray(data?.tags)) {
         logger.error('data.tags no es un arreglo en category para host ' + req.headers.host);
       }
-      
+
       res.render(data.view, {
         tags: Array.isArray(data?.tags) ? data.tags : [],
         rows: data.rows,
@@ -137,7 +137,7 @@ module.exports = {
       if (!Array.isArray(data?.tags)) {
         logger.error('data.tags no es un arreglo en document para host ' + req.headers.host);
       }
-      
+
       res.render(data.view, {
         tags: Array.isArray(data?.tags) ? data.tags : [],
         row: data.row,

@@ -1,8 +1,12 @@
-'use strict';
+import crypto from 'crypto';
 
-const crypto = require('crypto');
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import constants from './constants.js';
+import repo from '../_repository/_.js';
+
+const logger = log(import.meta.filename);
+const { blog } = repo;
 
 const ttl = 900; //15min
 let redis = null;
@@ -12,11 +16,7 @@ try {
   logger.warn('Redis no disponible, caché deshabilitado');
 }
 
-const constants = require('./constants');
-
-const { blog } = require('../_repository/_');
-
-module.exports = {
+export default {
   total: async function (input) {
     try {
       const cacheKey = crypto

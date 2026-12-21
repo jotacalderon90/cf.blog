@@ -1,17 +1,19 @@
-'use strict';
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+import constants from './constants.js';
+import service from './service.js';
 
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+const logger = log(import.meta.filename);
 
-const constants = require('./constants');
-const service = require('./service');
-
-module.exports = {
+export default {
   sitemap: async function (req, res) {
     let sitemap = '';
     try {
       sitemap = await service.sitemap(req.headers.host);
     } catch (error) {
-      logger.error(constants.error.rest.sitemap + ' ' + constants.error.controlador, req.headers.host);
+      logger.error(
+        constants.error.rest.sitemap + ' ' + constants.error.controlador,
+        req.headers.host
+      );
       logger.error(error, req.headers.host);
       sitemap = '';
     }

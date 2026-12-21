@@ -1,6 +1,5 @@
-'use strict';
-
-const logger = require('cl.jotacalderon.cf.framework/lib/log')(__filename);
+import log from 'cl.jotacalderon.cf.framework/lib/log.js';
+const logger = log(import.meta.filename);
 
 const self = function () {};
 
@@ -62,4 +61,4 @@ self.prototype.tagToTree = function (tag, recursive) {
   return r;
 };
 
-module.exports = new self();
+export default new self();
