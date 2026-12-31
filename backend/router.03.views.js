@@ -29,6 +29,13 @@ export default {
    *       - Views
    *     summary: Obtener pagina de categoria
    *     description: Obtener pagina de categoria
+   *     parameters:
+   *       - in: path
+   *         name: category_name
+   *         required: true
+   *         description: Nombre de la categoría del blog
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: Respuesta en HTML
@@ -49,6 +56,13 @@ export default {
    *       - Views
    *     summary: Obtener pagina de la nota de blog
    *     description: Obtener pagina de la nota de blog
+   *     parameters:
+   *       - in: path
+   *         name: document_url
+   *         required: true
+   *         description: URL o slug de la nota de blog
+   *         schema:
+   *           type: string
    *     responses:
    *       200:
    *         description: Respuesta en HTML
